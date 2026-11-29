@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
-import { ProductMedia } from "@/components/product-media";
 import { ProductPurchase } from "@/components/product-purchase";
 import { StoreIcon } from "@/components/icons";
 import { Button, EmptyState, Price } from "@/components/ui";
@@ -48,24 +47,17 @@ export function HomePage({
   return (
     <div>
       <section className="bg-mist">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-16">
-        <div className="order-2">
-          <ProductMedia
-            src={featured?.images[0]?.src}
-            alt={featured?.images[0]?.alt || featured?.name || store.businessName}
-            logo={store.logoUrl}
-            priority
-            tone="stage"
-          />
-        </div>
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:px-8 lg:py-16">
         <div>
           <h1 className="max-w-xl text-balance font-display text-5xl leading-[0.95] tracking-[-0.03em] sm:text-6xl">
             {featured?.name || home.hero.headline}
           </h1>
           <p className="mt-5 max-w-md text-lg leading-8 text-muted">{featured?.shortDescription || home.hero.description}</p>
           {featured ? (
-            <div className="mt-8 max-w-md">
+            <div className="mt-8">
               <ProductPurchase
+                singleHero="/sitsafe/single-hero.jpg"
+                packHero="/sitsafe/pack-hero.jpg"
                 productId={featured.id}
                 name={featured.name}
                 currency={featured.currency}

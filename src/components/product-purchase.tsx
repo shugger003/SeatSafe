@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/components/cart-provider";
+import { ProductMedia } from "@/components/product-media";
 import { QuantityStepper } from "@/components/quantity-stepper";
 import { StockBadge, stockLabel } from "@/components/stock-badge";
 import { Price } from "@/components/ui";
@@ -31,6 +32,8 @@ export function ProductPurchase({
   blocked,
   stickyBar = true,
   links = [],
+  singleHero,
+  packHero,
 }: {
   productId: string;
   name: string;
@@ -42,6 +45,8 @@ export function ProductPurchase({
   blocked: string | null;
   stickyBar?: boolean;
   links?: Array<{ href: string; label: string }>;
+  singleHero?: string;
+  packHero?: string;
 }) {
   const { add } = useCart();
   useEffect(() => {
@@ -74,6 +79,47 @@ export function ProductPurchase({
     add({ productId, variantId: selected?.id ?? null, quantity: nextQuantity }, selected ? `${name}, ${selected.name}` : name);
     track("add_to_cart", { item_id: productId, quantity: nextQuantity, currency });
   }
+
+  const heroes = singleHero && packHero ? (
+    <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid content-start gap-4">
+        <ProductMedia src={singleHero} alt={`${name}, one bottle`} priority />
+        <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left">
+          <p className="font-medium">One bottle</p>
+          <div className="flex items-center justify-between gap-3">
+            <Price minor={price} currency={currency} compare={compare} className="font-display text-3xl tracking-[-0.03em]" />
+            <StockBadge inStock={stock > 0} label={stockLabel(stock)} />
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm font-medium">Quantity</span>
+            <QuantityStepper value={quantity} max={quantityCap} disabled={Boolean(reason)} onChange={setQuantity} />
+          </div>
+          <button type="button" onClick={() => addToCart()} disabled={Boolean(reason)} className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-pine px-5 font-medium text-paper disabled:opacity-50">
+            {reason ? "Unavailable" : "Add to cart"}
+          </button>
+        </div>
+      </div>
+      <div className="grid content-start gap-4">
+        <ProductMedia src={packHero} alt={`${name}, pack of ${PACK_BOTTLES} bottles`} />
+        <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left">
+          <p className="font-medium">Pack of {PACK_BOTTLES}</p>
+          <Price minor={packTotal} currency={currency} className="font-display text-3xl tracking-[-0.03em]" />
+          <button type="button" onClick={() => addToCart(PACK_BOTTLES)} disabled={Boolean(packReason)} className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-pine px-5 font-medium text-paper disabled:opacity-50">
+            {packReason && !reason ? packReason : packLabel}
+          </button>
+        </div>
+      </div>
+      {links.length > 0 ? (
+        <div className="flex items-center justify-between gap-4 lg:col-span-2">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} className="text-sm font-medium text-ink underline-offset-4 hover:text-pine hover:underline">
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  ) : null;
 
   const control = (
     <div className="grid gap-5 rounded-2xl border border-line bg-surface p-5 text-left">
@@ -138,11 +184,12 @@ export function ProductPurchase({
     </div>
   );
 
-  if (!stickyBar) return control;
+  const purchase = heroes ?? control;
+  if (!stickyBar) return purchase;
 
   return (
     <>
-      {control}
+      {purchase}
       <div className="buy-bar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper p-3 lg:hidden">
         <div className="mx-auto flex max-w-6xl items-center gap-3">
           <QuantityStepper value={quantity} max={quantityCap} onChange={setQuantity} />

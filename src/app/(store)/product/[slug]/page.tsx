@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProductMedia } from "@/components/product-media";
 import { ProductPurchase } from "@/components/product-purchase";
 import { Prose } from "@/components/ui";
 import { displayPrice, purchaseBlockersForDisplay } from "@/lib/commerce";
@@ -75,27 +74,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
         <Link href="/">Home</Link> / <Link href="/shop">Shop</Link> / <span>{product.name}</span>
       </nav>
-      <div className="mt-6 grid gap-8 lg:grid-cols-2">
-        <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto">
-          {product.images.length === 0 ? (
-            <div className="min-w-full">
-              <ProductMedia alt={product.name} logo={store.logoUrl} priority />
-            </div>
-          ) : (
-            product.images.map((image, index) => (
-              <div key={image.id} className="min-w-full snap-center">
-                <ProductMedia src={image.src} alt={image.alt || `${product.name} image ${index + 1}`} priority={index === 0} />
-              </div>
-            ))
-          )}
-        </div>
+      <div className="mt-6">
         <div>
           {product.category ? <p className="mb-2 text-xs uppercase tracking-[0.16em] text-clay">{product.category}</p> : null}
           <h1 className="font-display text-5xl leading-tight">{product.name}</h1>
           <p className="mt-4 text-lg text-muted">{product.shortDescription}</p>
-          <p className="mt-2 text-sm text-muted">Also sold in packs of {PACK_BOTTLES} bottles.</p>
           <div className="mt-6 pb-40 lg:pb-0">
             <ProductPurchase
+              singleHero="/sitsafe/single-hero.jpg"
+              packHero="/sitsafe/pack-hero.jpg"
               productId={product.id}
               name={product.name}
               currency={product.currency}
