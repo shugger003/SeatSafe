@@ -33,18 +33,21 @@ export function parseJson<T>(value: string | null | undefined, fallback: T): T {
 }
 
 export const CANONICAL_SITE_URL = "https://seat-safe-two.vercel.app";
+export const PUBLIC_SITE_URL = "https://www.sitsafe.company";
 
 export function siteUrl() {
   if (process.env.VERCEL_ENV === "preview") {
     const host = process.env.VERCEL_URL?.trim();
     if (host) return `https://${host.replace(/^https?:\/\//, "")}`;
   }
-  if (process.env.NODE_ENV === "production") return CANONICAL_SITE_URL;
+  if (process.env.NODE_ENV === "production") return PUBLIC_SITE_URL;
   return (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000").replace(/\/$/, "");
 }
 
-/** Payment callbacks use the same host the store is served on. */
+/** Moolre is registered on the Vercel host. Public pages use siteUrl(). */
 export function callbackOrigin() {
+  if (process.env.VERCEL_ENV === "preview") return siteUrl();
+  if (process.env.NODE_ENV === "production") return CANONICAL_SITE_URL;
   return siteUrl();
 }
 

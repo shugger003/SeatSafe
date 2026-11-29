@@ -3,14 +3,14 @@ import { headers } from "next/headers";
 import { HomePage } from "@/components/home-page";
 import { paymentsReady } from "@/lib/moolre";
 import { catalogCached, getBenefits, getFaqs, getHomepage, getSteps, getStore, getUseCases, listPublicProducts } from "@/lib/db";
+import { SEARCH_TITLE, shopSearchDescription } from "@/lib/seo";
 import { siteUrl } from "@/lib/safe";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [store, home] = await Promise.all([catalogCached("store", getStore), catalogCached("homepage-2", getHomepage)]);
-  const title = store.businessName;
-  const description = home.hero.description;
+  const title = SEARCH_TITLE;
+  const description = shopSearchDescription();
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: siteUrl() },
     openGraph: { title, description, url: siteUrl(), type: "website" },
@@ -40,8 +40,13 @@ export default async function Page() {
               "@type": "Organization",
               name: store.businessName,
               url: siteUrl(),
-              email: store.email || undefined,
-              telephone: store.phone || undefined,
+              email: store.email || "Sitsafe3@gmail.com",
+              telephone: store.phone || "026 561 7666",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Accra",
+                addressCountry: "GH",
+              },
             }),
           }}
         />

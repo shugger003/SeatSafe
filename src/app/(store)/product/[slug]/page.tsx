@@ -8,6 +8,7 @@ import { Prose } from "@/components/ui";
 import { displayPrice, purchaseBlockersForDisplay } from "@/lib/commerce";
 import { catalogCached, getFaqs, getProductBySlug, getStore, listPublicProducts } from "@/lib/db";
 import { paymentsReady } from "@/lib/moolre";
+import { PACK_BOTTLES, shopSearchDescription } from "@/lib/seo";
 import { siteUrl } from "@/lib/safe";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = await catalogCached(`product:${slug}`, () => getProductBySlug(slug), 30);
   if (!product || product.status === "draft") return { title: "Product" };
   const title = product.seoTitle || product.name;
-  const description = product.seoDescription || product.shortDescription;
+  const description = shopSearchDescription();
   return {
     title,
     description,
@@ -48,7 +49,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           "@context": "https://schema.org",
           "@type": "Product",
           name: product.name,
-          description: product.shortDescription,
+          description: shopSearchDescription(),
+          brand: { "@type": "Brand", name: "ASAS SitSafe" },
+          countryOfOrigin: "GH",
+          additionalProperty: {
+            "@type": "PropertyValue",
+            name: "Pack size",
+            value: `${PACK_BOTTLES} bottles`,
+          },
           sku: product.sku || undefined,
           image: product.images.map((image) => image.src),
           offers: {
@@ -85,6 +93,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {product.category ? <p className="mb-2 text-xs uppercase tracking-[0.16em] text-clay">{product.category}</p> : null}
           <h1 className="font-display text-5xl leading-tight">{product.name}</h1>
           <p className="mt-4 text-lg text-muted">{product.shortDescription}</p>
+          <p className="mt-2 text-sm text-muted">Also sold in packs of {PACK_BOTTLES} bottles.</p>
           <div className="mt-6 pb-24 lg:pb-0">
             <ProductPurchase
               productId={product.id}

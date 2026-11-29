@@ -1,0 +1,17 @@
+import { describe, expect, it } from "vitest";
+import { shopSearchDescription } from "@/lib/seo";
+
+describe("shop search description", () => {
+  it("states the bottle price, the 12-bottle pack, delivery, and the current call number", () => {
+    const description = shopSearchDescription();
+    expect(description.length).toBeLessThanOrEqual(200);
+    expect(description).toContain("GH₵20");
+    expect(description).toContain("pack of 12");
+    expect(description).toContain("GH₵15");
+    expect(description).toContain("50 bottles");
+    expect(description).toContain("GH₵0.00");
+    expect(description).toContain("026 561 7666");
+    expect(description).not.toContain("311 1607");
+    expect(description).not.toContain("safeseat@gmail.com");
+  });
+});

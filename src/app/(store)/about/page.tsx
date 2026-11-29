@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Prose } from "@/components/ui";
 import { catalogCached, getAbout, getStore } from "@/lib/db";
+import { shopSearchDescription } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const about = await catalogCached("about", getAbout);
-  return { title: about.heading, description: about.body.slice(0, 160), alternates: { canonical: "/about" } };
+  return { title: about.heading, description: shopSearchDescription(), alternates: { canonical: "/about" } };
 }
 
 export default async function AboutPage() {
