@@ -14,14 +14,14 @@ export function ProductMedia({
   alt: string;
   logo?: string;
   priority?: boolean;
-  tone?: "stone" | "stage";
+  tone?: "stone" | "stage" | "square" | "pack";
   fit?: "cover" | "contain";
   className?: string;
 }) {
   const stage = tone === "stage";
   const frame = cn(
-    "relative overflow-hidden",
-    stage ? "aspect-[4/3] w-full max-w-full rounded-lg bg-pine lg:aspect-[4/5]" : "aspect-[4/3] max-h-[28rem] rounded-lg bg-pine",
+    "relative overflow-hidden rounded-lg",
+    tone === "square" ? "aspect-square w-full bg-mist" : tone === "pack" ? "aspect-[4/5] w-full bg-mist" : stage ? "aspect-[4/3] w-full max-w-full bg-pine lg:aspect-[4/5]" : "aspect-[4/3] max-h-[28rem] bg-pine",
     className,
   );
   const sizes = stage ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 33vw, 100vw";
@@ -39,7 +39,7 @@ export function ProductMedia({
   }
 
   return (
-    <div className={cn(frame, "bg-mist")}>
+    <div className={frame}>
       <Image
         src={src}
         alt={alt}

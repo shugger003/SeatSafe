@@ -83,7 +83,7 @@ export function ProductPurchase({
   const heroes = singleHero && packHero ? (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="grid content-start gap-4">
-        <ProductMedia src={singleHero} alt={`${name}, one bottle`} priority tone="stage" fit="contain" />
+        <ProductMedia src={singleHero} alt={`${name}, one bottle`} priority tone="square" fit="contain" />
         <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left">
           <p className="font-medium">One bottle</p>
           <div className="flex items-center justify-between gap-3">
@@ -100,7 +100,7 @@ export function ProductPurchase({
         </div>
       </div>
       <div className="grid content-start gap-4">
-        <ProductMedia src={packHero} alt={`${name}, pack of ${PACK_BOTTLES} bottles`} priority tone="stage" fit="contain" />
+        <ProductMedia src={packHero} alt={`${name}, pack of ${PACK_BOTTLES} bottles`} priority tone="pack" fit="contain" />
         <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left">
           <p className="font-medium">Pack of {PACK_BOTTLES}</p>
           <Price minor={packTotal} currency={currency} className="font-display text-3xl tracking-[-0.03em]" />
