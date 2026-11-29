@@ -6,7 +6,7 @@ describe("shop search description", () => {
     const description = shopSearchDescription();
     expect(description.length).toBeLessThanOrEqual(200);
     expect(description).toContain("GH₵20");
-    expect(description).toContain("pack of 12");
+    expect(description).toContain("A pack contains 12 bottles");
     expect(description).toContain("GH₵15");
     expect(description).toContain("50 bottles");
     expect(description).toContain("GH₵0.00");
