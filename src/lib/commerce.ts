@@ -19,6 +19,8 @@ export const MAX_LINE_QUANTITY = 1_000_000;
 /** A bulk order starts at this many bottles and uses the lower unit price. */
 export const BULK_MIN_BOTTLES = 50;
 export const BULK_UNIT_MINOR = 1_500;
+/** A pack is this many bottles at the bottle price. */
+export const PACK_BOTTLES = 12;
 
 export function availableStock(product: CatalogProduct, variant: ProductVariant | null) {
   if (variant) return variant.available ? variant.stockQuantity : 0;

@@ -8,7 +8,8 @@ import { StockBadge, stockLabel } from "@/components/stock-badge";
 import { Price } from "@/components/ui";
 import { track } from "@/components/analytics";
 import { cn } from "@/lib/cn";
-import { BULK_MIN_BOTTLES, BULK_UNIT_MINOR, MAX_LINE_QUANTITY } from "@/lib/commerce";
+import { BULK_MIN_BOTTLES, BULK_UNIT_MINOR, MAX_LINE_QUANTITY, PACK_BOTTLES } from "@/lib/commerce";
+import { formatMoney } from "@/lib/money";
 
 type Option = {
   id: string;
@@ -62,10 +63,16 @@ export function ProductPurchase({
   }, [blocked, options.length, selected, price, stock]);
   const quantityCap = stock > 0 ? Math.min(stock, MAX_LINE_QUANTITY) : 1;
 
-  function addToCart() {
+  const packUnit = shelf != null && PACK_BOTTLES >= BULK_MIN_BOTTLES && shelf > BULK_UNIT_MINOR ? BULK_UNIT_MINOR : shelf;
+  const packTotal = packUnit != null ? packUnit * PACK_BOTTLES : null;
+  const packReason = reason ? reason : stock < PACK_BOTTLES ? `A pack needs ${PACK_BOTTLES} bottles.` : null;
+  const packLabel = packTotal != null ? `Add a pack of ${PACK_BOTTLES} · ${formatMoney(packTotal, currency)}` : `Add a pack of ${PACK_BOTTLES}`;
+
+  function addToCart(nextQuantity = quantity) {
     if (reason) return;
-    add({ productId, variantId: selected?.id ?? null, quantity }, selected ? `${name}, ${selected.name}` : name);
-    track("add_to_cart", { item_id: productId, quantity, currency });
+    if (nextQuantity === PACK_BOTTLES && packReason) return;
+    add({ productId, variantId: selected?.id ?? null, quantity: nextQuantity }, selected ? `${name}, ${selected.name}` : name);
+    track("add_to_cart", { item_id: productId, quantity: nextQuantity, currency });
   }
 
   const control = (
@@ -100,7 +107,7 @@ export function ProductPurchase({
       </div>
       <button
         type="button"
-        onClick={addToCart}
+        onClick={() => addToCart()}
         disabled={Boolean(reason)}
         className={cn(
           "min-h-12 w-full items-center justify-center rounded-md bg-pine px-5 font-medium text-paper transition-colors hover:bg-pine-dark active:translate-y-px disabled:opacity-50",
@@ -108,6 +115,14 @@ export function ProductPurchase({
         )}
       >
         {reason ? "Unavailable" : "Add to cart"}
+      </button>
+      <button
+        type="button"
+        onClick={() => addToCart(PACK_BOTTLES)}
+        disabled={Boolean(packReason)}
+        className="inline-flex min-h-12 w-full items-center justify-center rounded-md border border-pine bg-paper px-5 font-medium text-pine transition-colors hover:bg-pine hover:text-paper active:translate-y-px disabled:opacity-50"
+      >
+        {packReason && !reason ? packReason : packLabel}
       </button>
       {reason ? <p className="text-sm text-muted">{reason}</p> : null}
       <p className="text-sm leading-6 text-muted">Pay with MTN, Telecel, or AirtelTigo mobile money.</p>
@@ -132,10 +147,18 @@ export function ProductPurchase({
         <div className="mx-auto flex max-w-6xl items-center gap-3">
           <QuantityStepper value={quantity} max={quantityCap} onChange={setQuantity} />
           <Price minor={price} currency={currency} />
-          <button type="button" onClick={addToCart} disabled={Boolean(reason)} className="ml-auto inline-flex min-h-11 items-center justify-center rounded-md bg-pine px-4 text-sm font-medium text-paper disabled:opacity-50">
+          <button type="button" onClick={() => addToCart()} disabled={Boolean(reason)} className="ml-auto inline-flex min-h-11 items-center justify-center rounded-md bg-pine px-4 text-sm font-medium text-paper disabled:opacity-50">
             {reason ? "Unavailable" : "Add to cart"}
           </button>
         </div>
+        <button
+          type="button"
+          onClick={() => addToCart(PACK_BOTTLES)}
+          disabled={Boolean(packReason)}
+          className="mx-auto mt-2 flex min-h-11 w-full max-w-6xl items-center justify-center rounded-md border border-pine px-4 text-sm font-medium text-pine disabled:opacity-50"
+        >
+          {packReason && !reason ? packReason : packLabel}
+        </button>
       </div>
     </>
   );

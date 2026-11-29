@@ -94,7 +94,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <h1 className="font-display text-5xl leading-tight">{product.name}</h1>
           <p className="mt-4 text-lg text-muted">{product.shortDescription}</p>
           <p className="mt-2 text-sm text-muted">Also sold in packs of {PACK_BOTTLES} bottles.</p>
-          <div className="mt-6 pb-24 lg:pb-0">
+          <div className="mt-6 pb-40 lg:pb-0">
             <ProductPurchase
               productId={product.id}
               name={product.name}
