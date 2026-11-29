@@ -7,6 +7,7 @@ export function ProductMedia({
   logo,
   priority = false,
   tone = "stone",
+  fit = "cover",
   className,
 }: {
   src?: string | null;
@@ -14,6 +15,7 @@ export function ProductMedia({
   logo?: string;
   priority?: boolean;
   tone?: "stone" | "stage";
+  fit?: "cover" | "contain";
   className?: string;
 }) {
   const stage = tone === "stage";
@@ -45,7 +47,7 @@ export function ProductMedia({
         sizes={sizes}
         priority={priority}
         unoptimized={src.startsWith("/")}
-        className="object-cover"
+        className={fit === "contain" ? "object-contain" : "object-cover"}
       />
     </div>
   );
