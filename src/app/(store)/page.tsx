@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { HomePage } from "@/components/home-page";
 import { paymentsReady } from "@/lib/moolre";
 import { catalogCached, getBenefits, getFaqs, getHomepage, getSteps, getStore, getUseCases, listPublicProducts } from "@/lib/db";
+import { ghanaDisplay } from "@/lib/contact";
 import { SEARCH_TITLE, shopSearchDescription } from "@/lib/seo";
 import { siteUrl } from "@/lib/safe";
 
@@ -41,7 +42,7 @@ export default async function Page() {
               name: store.businessName,
               url: siteUrl(),
               email: store.email || "Sitsafe3@gmail.com",
-              telephone: store.phone || "026 561 7666",
+              telephone: ghanaDisplay(store.social.whatsapp) || "024 364 6400",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Accra",

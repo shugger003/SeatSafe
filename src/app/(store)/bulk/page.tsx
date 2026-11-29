@@ -45,19 +45,19 @@ export default async function BulkPage() {
         </p>
         {store.phone || store.email || whatsapp ? (
           <dl className="mt-8 space-y-3 text-sm">
-            {store.phone ? (
+            {whatsapp ? (
               <div>
-                <dt className="font-medium">Call</dt>
+                <dt className="font-medium">WhatsApp for questions</dt>
                 <dd>
-                  <a href={`tel:${phone}`}>{store.phone}</a>
+                  <a href={whatsapp}>{ghanaDisplay(whatsapp)}</a>
                 </dd>
               </div>
             ) : null}
-            {whatsapp ? (
+            {store.phone ? (
               <div>
-                <dt className="font-medium">WhatsApp</dt>
+                <dt className="font-medium">Calls only</dt>
                 <dd>
-                  <a href={whatsapp}>{ghanaDisplay(whatsapp)}</a>
+                  <a href={`tel:${phone}`}>{store.phone}</a>
                 </dd>
               </div>
             ) : null}

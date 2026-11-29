@@ -34,19 +34,19 @@ export async function PartnershipScreen({ id }: { id: PartnershipId }) {
         </p>
         {store.phone || store.email || safeHref(store.social.whatsapp) ? (
           <dl className="mt-8 space-y-3 text-sm">
-            {store.phone ? (
+            {safeHref(store.social.whatsapp) ? (
               <div>
-                <dt className="font-medium">Call</dt>
+                <dt className="font-medium">WhatsApp for questions</dt>
                 <dd>
-                  <a href={`tel:${store.phone.replace(/\s+/g, "")}`}>{store.phone}</a>
+                  <a href={safeHref(store.social.whatsapp)!}>{ghanaDisplay(store.social.whatsapp)}</a>
                 </dd>
               </div>
             ) : null}
-            {safeHref(store.social.whatsapp) ? (
+            {store.phone ? (
               <div>
-                <dt className="font-medium">WhatsApp</dt>
+                <dt className="font-medium">Calls only</dt>
                 <dd>
-                  <a href={safeHref(store.social.whatsapp)!}>{ghanaDisplay(store.social.whatsapp)}</a>
+                  <a href={`tel:${store.phone.replace(/\s+/g, "")}`}>{store.phone}</a>
                 </dd>
               </div>
             ) : null}

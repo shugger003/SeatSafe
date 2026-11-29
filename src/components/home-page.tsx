@@ -6,6 +6,7 @@ import { StoreIcon } from "@/components/icons";
 import { Button, EmptyState, Price } from "@/components/ui";
 import { videoEmbed } from "@/lib/media";
 import { purchaseBlockersForDisplay } from "@/lib/commerce";
+import { ghanaDisplay } from "@/lib/contact";
 import { formatMoney } from "@/lib/money";
 import { paymentsMode } from "@/lib/moolre";
 import type { Benefit, Faq, HomepageContent, Product, Step, StoreSettings, UseCase } from "@/lib/types";
@@ -283,7 +284,9 @@ function trustRows(store: StoreSettings, paymentsReady: boolean) {
   const rows: Array<{ label: string; value: string }> = [];
   if (store.supportHours) rows.push({ label: "Support hours", value: store.supportHours });
   if (store.email) rows.push({ label: "Email", value: store.email });
-  if (store.phone) rows.push({ label: "Phone", value: store.phone });
+  const whatsapp = store.social.whatsapp ? ghanaDisplay(store.social.whatsapp) : "";
+  if (whatsapp) rows.push({ label: "WhatsApp for questions", value: whatsapp });
+  if (store.phone) rows.push({ label: "Calls only", value: store.phone });
   for (const method of store.deliveryMethods.filter((item) => item.active)) {
     if (method.feeMinor <= 0 && !method.summary) continue;
     rows.push({

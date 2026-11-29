@@ -4,12 +4,12 @@ import { catalogCached, getAbout, getStore } from "@/lib/db";
 import { shopSearchDescription } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const about = await catalogCached("about", getAbout);
+  const about = await catalogCached("about-2", getAbout);
   return { title: about.heading, description: shopSearchDescription(), alternates: { canonical: "/about" } };
 }
 
 export default async function AboutPage() {
-  const [about, store] = await Promise.all([catalogCached("about", getAbout), catalogCached("store", getStore)]);
+  const [about, store] = await Promise.all([catalogCached("about-2", getAbout), catalogCached("store", getStore)]);
   return (
     <div className="mx-auto max-w-3xl px-5 py-12 sm:px-8">
       <h1 className="font-display text-5xl">{about.heading}</h1>

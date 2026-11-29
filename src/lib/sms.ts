@@ -39,12 +39,13 @@ export function smsNetworkForPhone(phone: string) {
 }
 
 /** One payment receipt, kept within a single SMS. */
-export function paymentConfirmationSms(input: { businessName: string; orderNumber: string; total: string; phone: string }) {
+export function paymentConfirmationSms(input: { businessName: string; orderNumber: string; total: string; phone: string; whatsapp?: string }) {
   const name = input.businessName.trim() || "SitSafe";
   const total = input.total.trim();
-  const call = input.phone.trim();
-  const full = call
-    ? `${name}: payment received for ${input.orderNumber}. Total ${total}. We will deliver your order. Call ${call} with questions.`
+  const whatsapp = input.whatsapp?.trim() || "";
+  const ask = whatsapp ? `WhatsApp ${whatsapp} with questions.` : input.phone.trim() ? `Call ${input.phone.trim()} with questions.` : "";
+  const full = ask
+    ? `${name}: payment received for ${input.orderNumber}. Total ${total}. We will deliver your order. ${ask}`
     : `${name}: payment received for ${input.orderNumber}. Total ${total}. We will deliver your order.`;
   if (full.length <= 160) return full;
   const short = `${name}: payment received for ${input.orderNumber}. Total ${total}.`;

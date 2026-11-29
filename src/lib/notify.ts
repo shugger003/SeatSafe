@@ -1,4 +1,5 @@
 import "server-only";
+import { ghanaDisplay } from "@/lib/contact";
 import { addOrderEvent, getOrderById, getOrderByReference, getStore } from "@/lib/db";
 import { sendOrderEmails } from "@/lib/email";
 import { formatMoney } from "@/lib/money";
@@ -68,6 +69,7 @@ async function sendPaymentConfirmation(order: Order) {
       orderNumber: order.orderNumber,
       total,
       phone: store.phone,
+      whatsapp: ghanaDisplay(store.social.whatsapp),
     });
     const result = await sendMoolreSms({
       phone: order.customerPhone,

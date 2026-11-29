@@ -20,11 +20,12 @@ describe("payment confirmation", () => {
     const message = paymentConfirmationSms({
       businessName: "ASAS SitSafe",
       orderNumber: "ORD-20261101-9646",
-      total: "GH\u20b530.00",
+      total: "GH₵30.00",
       phone: "026 561 7666",
+      whatsapp: "024 364 6400",
     });
     expect(message).toBe(
-      "ASAS SitSafe: payment received for ORD-20261101-9646. Total GH\u20b530.00. We will deliver your order. Call 026 561 7666 with questions.",
+      "ASAS SitSafe: payment received for ORD-20261101-9646. Total GH₵30.00. We will deliver your order. WhatsApp 024 364 6400 with questions.",
     );
     expect(message.length).toBeLessThanOrEqual(160);
   });
@@ -33,7 +34,7 @@ describe("payment confirmation", () => {
     const message = paymentConfirmationSms({
       businessName: "A".repeat(80),
       orderNumber: "ORD-20261101-9646",
-      total: "GH\u20b530.00",
+      total: "GH₵30.00",
       phone: "026 561 7666",
     });
     expect(message.length).toBeLessThanOrEqual(160);
@@ -86,7 +87,7 @@ describe("send Moolre sms", () => {
     });
   });
 
-  it("returns Moolre\u2019s error when the sender id is not approved", async () => {
+  it("returns Moolre’s error when the sender id is not approved", async () => {
     process.env.MOOLRE_SMS_VASKEY = "vas-test";
     process.env.MOOLRE_SMS_SENDER_ID = "SitSafe";
     vi.stubGlobal(

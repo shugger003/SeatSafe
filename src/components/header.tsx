@@ -202,15 +202,6 @@ export function Header({
             {phone || whatsappHref ? (
               <div className="shrink-0 border-t border-line px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
                 <div className="grid grid-cols-2 gap-2">
-                  {phone ? (
-                    <a
-                      href={`tel:${phone.replace(/\s+/g, "")}`}
-                      className={cn("inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-pine px-3 font-medium text-paper", !whatsappHref && "col-span-2")}
-                    >
-                      <Phone size={18} weight="fill" aria-hidden="true" />
-                      Call us
-                    </a>
-                  ) : null}
                   {whatsappHref ? (
                     <a
                       href={whatsappHref}
@@ -222,12 +213,21 @@ export function Header({
                       WhatsApp
                     </a>
                   ) : null}
+                  {phone ? (
+                    <a
+                      href={`tel:${phone.replace(/\s+/g, "")}`}
+                      className={cn("inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-pine px-3 font-medium text-paper", !whatsappHref && "col-span-2")}
+                    >
+                      <Phone size={18} weight="fill" aria-hidden="true" />
+                      Call
+                    </a>
+                  ) : null}
                 </div>
                 {phone || whatsappLabel ? (
                   <p className="mt-3 text-center text-sm text-muted">
-                    {phone ? <span>Call {phone}</span> : null}
+                    {whatsappLabel ? <span>WhatsApp {whatsappLabel} for questions</span> : null}
                     {phone && whatsappLabel ? <span> · </span> : null}
-                    {whatsappLabel ? <span>WhatsApp {whatsappLabel}</span> : null}
+                    {phone ? <span>Calls only {phone}</span> : null}
                   </p>
                 ) : null}
               </div>
