@@ -82,7 +82,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="mt-6 pb-40 lg:pb-0">
             <ProductPurchase
               singleHero="/sitsafe/single-hero.jpg"
-              packHero="/sitsafe/pack-hero.jpg"
+              packHero="/sitsafe/pack-hero-v2.jpg"
               productId={product.id}
               name={product.name}
               currency={product.currency}

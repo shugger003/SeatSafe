@@ -57,7 +57,7 @@ export function HomePage({
             <div className="mt-8">
               <ProductPurchase
                 singleHero="/sitsafe/single-hero.jpg"
-                packHero="/sitsafe/pack-hero.jpg"
+                packHero="/sitsafe/pack-hero-v2.jpg"
                 productId={featured.id}
                 name={featured.name}
                 currency={featured.currency}
