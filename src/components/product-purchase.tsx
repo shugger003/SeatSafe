@@ -10,8 +10,6 @@ import { Price } from "@/components/ui";
 import { track } from "@/components/analytics";
 import { cn } from "@/lib/cn";
 import { BULK_MIN_BOTTLES, BULK_UNIT_MINOR, MAX_LINE_QUANTITY, PACK_BOTTLES } from "@/lib/commerce";
-import { formatMoney } from "@/lib/money";
-
 type Option = {
   id: string;
   name: string;
@@ -71,7 +69,7 @@ export function ProductPurchase({
   const packUnit = shelf != null && PACK_BOTTLES >= BULK_MIN_BOTTLES && shelf > BULK_UNIT_MINOR ? BULK_UNIT_MINOR : shelf;
   const packTotal = packUnit != null ? packUnit * PACK_BOTTLES : null;
   const packReason = reason ? reason : stock < PACK_BOTTLES ? `A pack needs ${PACK_BOTTLES} bottles.` : null;
-  const packLabel = packTotal != null ? `Add a pack of ${PACK_BOTTLES} · ${formatMoney(packTotal, currency)}` : `Add a pack of ${PACK_BOTTLES}`;
+  const packLabel = "Add a pack";
 
   function addToCart(nextQuantity = quantity) {
     if (reason) return;
