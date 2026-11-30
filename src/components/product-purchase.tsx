@@ -52,6 +52,7 @@ export function ProductPurchase({
   }, [currency, productId]);
   const [variantId, setVariantId] = useState(options[0]?.id ?? "");
   const [quantity, setQuantity] = useState(1);
+  const [packs, setPacks] = useState(1);
   const selected = options.find((option) => option.id === variantId) ?? null;
   const shelf = selected ? selected.priceMinor : basePrice;
   const price = shelf != null && quantity >= BULK_MIN_BOTTLES && shelf > BULK_UNIT_MINOR ? BULK_UNIT_MINOR : shelf;
@@ -66,14 +67,17 @@ export function ProductPurchase({
   }, [blocked, options.length, selected, price, stock]);
   const quantityCap = stock > 0 ? Math.min(stock, MAX_LINE_QUANTITY) : 1;
 
-  const packUnit = shelf != null && PACK_BOTTLES >= BULK_MIN_BOTTLES && shelf > BULK_UNIT_MINOR ? BULK_UNIT_MINOR : shelf;
-  const packTotal = packUnit != null ? packUnit * PACK_BOTTLES : null;
+  const packCap = stock >= PACK_BOTTLES ? Math.min(Math.floor(stock / PACK_BOTTLES), Math.floor(MAX_LINE_QUANTITY / PACK_BOTTLES)) : 1;
+  const packCount = Math.min(packCap, Math.max(1, packs));
+  const packBottles = packCount * PACK_BOTTLES;
+  const packUnit = shelf != null && packBottles >= BULK_MIN_BOTTLES && shelf > BULK_UNIT_MINOR ? BULK_UNIT_MINOR : shelf;
+  const packTotal = packUnit != null ? packUnit * packBottles : null;
   const packReason = reason ? reason : stock < PACK_BOTTLES ? `A pack needs ${PACK_BOTTLES} bottles.` : null;
   const packLabel = "Add a pack";
 
   function addToCart(nextQuantity = quantity) {
     if (reason) return;
-    if (nextQuantity === PACK_BOTTLES && packReason) return;
+    if (nextQuantity > quantityCap) return;
     add({ productId, variantId: selected?.id ?? null, quantity: nextQuantity }, selected ? `${name}, ${selected.name}` : name);
     track("add_to_cart", { item_id: productId, quantity: nextQuantity, currency });
   }
@@ -102,7 +106,11 @@ export function ProductPurchase({
         <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left">
           <p className="font-medium">Pack of {PACK_BOTTLES}</p>
           <Price minor={packTotal} currency={currency} className="font-display text-3xl tracking-[-0.03em]" />
-          <button type="button" onClick={() => addToCart(PACK_BOTTLES)} disabled={Boolean(packReason)} className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-pine px-5 font-medium text-paper disabled:opacity-50">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm font-medium">Quantity</span>
+            <QuantityStepper value={packCount} max={packCap} disabled={Boolean(packReason)} onChange={setPacks} />
+          </div>
+          <button type="button" onClick={() => addToCart(packBottles)} disabled={Boolean(packReason)} className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-pine px-5 font-medium text-paper disabled:opacity-50">
             {packReason && !reason ? packReason : packLabel}
           </button>
         </div>
@@ -198,7 +206,7 @@ export function ProductPurchase({
         </div>
         <button
           type="button"
-          onClick={() => addToCart(PACK_BOTTLES)}
+          onClick={() => addToCart(packBottles)}
           disabled={Boolean(packReason)}
           className="mx-auto mt-2 flex min-h-11 w-full max-w-6xl items-center justify-center rounded-md border border-pine px-4 text-sm font-medium text-pine disabled:opacity-50"
         >
