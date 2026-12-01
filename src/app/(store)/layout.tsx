@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AnalyticsGate } from "@/components/analytics";
 import { CartProvider } from "@/components/cart-provider";
+import { ChristmasBand } from "@/components/christmas-band";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WhatsAppBubble } from "@/components/whatsapp-bubble";
@@ -47,6 +48,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
             )}
           </div>
         ) : null}
+        <ChristmasBand />
         <Header
           businessName={store.businessName}
           logoUrl={logo}

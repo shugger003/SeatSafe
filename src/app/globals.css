@@ -60,6 +60,27 @@ summary::-webkit-details-marker {
   display: none;
 }
 
+.christmas-lights {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.christmas-lights span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--bulb);
+  box-shadow: 0 0 8px var(--bulb);
+  animation: christmas-bulb 2.4s ease-in-out infinite;
+}
+
+@keyframes christmas-bulb {
+  50% {
+    opacity: 0.4;
+  }
+}
+
 @keyframes menu-in {
   from {
     opacity: 0;
