@@ -8,10 +8,11 @@ import { purchaseBlockersForDisplay } from "@/lib/commerce";
 import { ghanaDisplay } from "@/lib/contact";
 import { formatMoney } from "@/lib/money";
 import { paymentsMode } from "@/lib/moolre";
+import { live } from "@/lib/live";
 import { isDecember } from "@/lib/season";
 import type { Benefit, Faq, HomepageContent, Product, Step, StoreSettings, UseCase } from "@/lib/types";
 
-export function HomePage({
+export async function HomePage({
   store,
   home,
   benefits,
@@ -30,6 +31,8 @@ export function HomePage({
   faqs: Faq[];
   paymentsReady: boolean;
 }) {
+  await live();
+  const december = isDecember();
   const featured = products.find((product) => product.featured) ?? products[0];
   const openProduct = products.find((product) => purchaseBlockersForDisplay(product, store, paymentsReady).length === 0);
   const paused = store.storeStatus === "paused" || (products.length > 0 && products.every((product) => product.status === "unavailable"));
@@ -50,7 +53,7 @@ export function HomePage({
       <section className="bg-mist">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:px-8 lg:py-16">
         <div>
-          {isDecember() ? <p className="mb-3 text-sm font-medium uppercase tracking-[0.18em] text-pine">Happy Christmas</p> : null}
+          {december ? <p className="mb-3 text-sm font-medium uppercase tracking-[0.18em] text-pine">Happy Christmas</p> : null}
           <h1 className="max-w-xl text-balance font-display text-5xl leading-[0.95] tracking-[-0.03em] sm:text-6xl">
             {featured?.name || home.hero.headline}
           </h1>

@@ -8,6 +8,7 @@ import { TiktokLogo } from "@phosphor-icons/react/dist/ssr/TiktokLogo";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import { YoutubeLogo } from "@phosphor-icons/react/dist/ssr/YoutubeLogo";
 import { ghanaDisplay } from "@/lib/contact";
+import { live } from "@/lib/live";
 import { isDecember } from "@/lib/season";
 import { POLICY_LINKS } from "@/lib/defaults";
 import { PARTNERSHIP_LINKS } from "@/lib/partnerships";
@@ -70,7 +71,9 @@ function FooterAccordion({ title, children }: { title: string; children: ReactNo
   );
 }
 
-export function Footer({ store, year }: { store: StoreSettings; year: number }) {
+export async function Footer({ store, year }: { store: StoreSettings; year: number }) {
+  await live();
+  const december = isDecember();
   const socials = [
     { href: safeHref(store.social.facebook), label: "Facebook", icon: FacebookLogo },
     { href: safeHref(store.social.instagram), label: "Instagram", icon: InstagramLogo },
@@ -168,7 +171,7 @@ export function Footer({ store, year }: { store: StoreSettings; year: number }) 
 
         <div className="py-3 text-center text-xs text-paper/75 sm:mt-12 sm:border-t sm:border-paper/20 sm:py-6 sm:text-sm">
           <p>
-            {isDecember() ? <span>Happy Christmas · </span> : null}
+            {december ? <span>Happy Christmas · </span> : null}
             <span className="sm:hidden">© {year} {store.businessName}</span>
             <span className="hidden sm:inline">Copyright © {year} · All rights reserved {store.businessName}</span>
             <span className="px-2 text-paper/40" aria-hidden="true">|</span>

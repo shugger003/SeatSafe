@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
+import { live } from "@/lib/live";
 import { isDecember } from "@/lib/season";
 
 const BULBS = ["#f4d27a", "#fff6e8", "#e24b78", "#f4d27a", "#fff6e8", "#e24b78", "#f4d27a", "#fff6e8"];
 
-export function ChristmasBand() {
+export async function ChristmasBand() {
+  await live();
   if (!isDecember()) return null;
 
   return (
