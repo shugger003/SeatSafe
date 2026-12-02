@@ -10,21 +10,20 @@ export async function ChristmasBand() {
   return (
     <>
       <div className="bg-[#c2185b] text-paper">
-        <p className="flex flex-wrap items-center justify-center gap-2 px-5 py-2 text-center font-display text-2xl tracking-wide sm:gap-3">
+        <div className="flex flex-wrap items-center justify-center gap-2 px-5 py-2 sm:gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/sitsafe/santa.png" alt="" className="h-16 w-auto" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/sitsafe/bell.png" alt="" className="hidden h-10 w-auto sm:block" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/sitsafe/bell.png" alt="" className="h-10 w-auto" />
-          Happy Christmas.
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/sitsafe/bell.png" alt="" className="h-10 w-auto" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/sitsafe/bell.png" alt="" className="hidden h-10 w-auto sm:block" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/sitsafe/tree.png" alt="" className="h-16 w-auto" />
-        </p>
+        </div>
         <div className="flex justify-center gap-3 pb-1" aria-hidden="true">
           {Array.from({ length: 8 }, (_, index) => (
             // eslint-disable-next-line @next/next/no-img-element
