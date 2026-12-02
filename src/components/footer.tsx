@@ -8,6 +8,8 @@ import { TiktokLogo } from "@phosphor-icons/react/dist/ssr/TiktokLogo";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import { YoutubeLogo } from "@phosphor-icons/react/dist/ssr/YoutubeLogo";
 import { ghanaDisplay } from "@/lib/contact";
+import { live } from "@/lib/live";
+import { isDecember } from "@/lib/season";
 import { POLICY_LINKS } from "@/lib/defaults";
 import { PARTNERSHIP_LINKS } from "@/lib/partnerships";
 import { safeHref } from "@/lib/safe";
@@ -69,7 +71,9 @@ function FooterAccordion({ title, children }: { title: string; children: ReactNo
   );
 }
 
-export function Footer({ store, year }: { store: StoreSettings; year: number }) {
+export async function Footer({ store, year }: { store: StoreSettings; year: number }) {
+  await live();
+  const december = isDecember();
   const socials = [
     { href: safeHref(store.social.facebook), label: "Facebook", icon: FacebookLogo },
     { href: safeHref(store.social.instagram), label: "Instagram", icon: InstagramLogo },
@@ -114,6 +118,10 @@ export function Footer({ store, year }: { store: StoreSettings; year: number }) 
       <div className="mx-auto max-w-6xl px-5 pt-7 sm:px-8 sm:pt-16">
         <div className="grid gap-5 sm:gap-12 lg:grid-cols-[1.25fr_2fr]">
           <div>
+            {december ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src="/sitsafe/tree.png" alt="" className="mb-4 h-24 w-auto" />
+            ) : null}
             <div className="flex items-center justify-between gap-4 sm:block">
               <Link href="/" className="inline-flex min-w-0 items-center gap-3">
                 {store.logoUrl ? (

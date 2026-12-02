@@ -9,6 +9,8 @@ import { catalogCached, getFaqs, getProductBySlug, getStore, listPublicProducts 
 import { paymentsReady } from "@/lib/moolre";
 import { PACK_BOTTLES, shopSearchDescription } from "@/lib/seo";
 import { siteUrl } from "@/lib/safe";
+import { live } from "@/lib/live";
+import { isDecember } from "@/lib/season";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -25,6 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  await live();
+  const december = isDecember();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const { slug } = await params;
   const [product, store, relatedCatalog, allFaqs] = await Promise.all([
@@ -77,7 +81,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="mt-6">
         <div>
           {product.category ? <p className="mb-2 text-xs uppercase tracking-[0.16em] text-clay">{product.category}</p> : null}
-          <h1 className="font-display text-5xl leading-tight">{product.name}</h1>
+          <div className="flex items-end justify-between gap-4">
+            <h1 className="font-display text-5xl leading-tight">{product.name}</h1>
+            {december ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src="/sitsafe/tree.png" alt="Christmas tree" className="h-28 w-auto shrink-0 sm:h-36" />
+            ) : null}
+          </div>
           <p className="mt-4 text-lg text-muted">{product.shortDescription}</p>
           <div className="mt-6 pb-40 lg:pb-0">
             <ProductPurchase

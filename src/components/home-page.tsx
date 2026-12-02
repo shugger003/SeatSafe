@@ -59,7 +59,15 @@ export async function HomePage({
                 {featured?.name || home.hero.headline}
               </h1>
               <p className="mt-5 max-w-md text-lg leading-8 text-muted">{featured?.shortDescription || home.hero.description}</p>
-              {december ? <p className="mt-3 max-w-md font-display text-2xl text-ink">December in Accra.</p> : null}
+              {december ? (
+                <p className="mt-3 flex max-w-md items-center gap-3 font-display text-2xl text-ink">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/sitsafe/bell.png" alt="" className="h-8 w-auto" />
+                  December in Accra.
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/sitsafe/bell.png" alt="" className="h-8 w-auto" />
+                </p>
+              ) : null}
             </div>
             {december ? (
               // eslint-disable-next-line @next/next/no-img-element
