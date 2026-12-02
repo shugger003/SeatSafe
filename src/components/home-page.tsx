@@ -53,11 +53,19 @@ export async function HomePage({
       <section className="bg-mist">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:px-8 lg:py-16">
         <div>
-          <h1 className="max-w-xl text-balance font-display text-5xl leading-[0.95] tracking-[-0.03em] sm:text-6xl">
-            {featured?.name || home.hero.headline}
-          </h1>
-          <p className="mt-5 max-w-md text-lg leading-8 text-muted">{featured?.shortDescription || home.hero.description}</p>
-          {december ? <p className="mt-3 max-w-md font-display text-2xl text-ink">December in Accra.</p> : null}
+          <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_11rem] lg:items-end lg:gap-8">
+            <div>
+              <h1 className="max-w-xl text-balance font-display text-5xl leading-[0.95] tracking-[-0.03em] sm:text-6xl">
+                {featured?.name || home.hero.headline}
+              </h1>
+              <p className="mt-5 max-w-md text-lg leading-8 text-muted">{featured?.shortDescription || home.hero.description}</p>
+              {december ? <p className="mt-3 max-w-md font-display text-2xl text-ink">December in Accra.</p> : null}
+            </div>
+            {december ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src="/sitsafe/tree.png" alt="Christmas tree" className="mx-auto mt-6 h-44 w-auto lg:mt-0 lg:h-56" />
+            ) : null}
+          </div>
           {featured ? (
             <div className="mt-8">
               <ProductPurchase
