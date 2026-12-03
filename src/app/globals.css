@@ -116,16 +116,6 @@ select.field {
   }
 }
 
-.christmas-santa {
-  position: fixed;
-  left: 0.75rem;
-  bottom: 1rem;
-  z-index: 20;
-  width: 8rem;
-  height: auto;
-  pointer-events: none;
-}
-
 .wa-fab {
   bottom: 1.25rem;
 }
@@ -139,10 +129,6 @@ select.field {
 @media (max-width: 63.99rem) {
   body:has(.buy-bar) .wa-fab {
     bottom: 6rem;
-  }
-
-  body:has(.buy-bar) .christmas-santa {
-    bottom: 7rem;
   }
 }
 
