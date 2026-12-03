@@ -5,6 +5,8 @@ import { paymentsReady } from "@/lib/moolre";
 import { catalogCached, getBenefits, getFaqs, getHomepage, getSteps, getStore, getUseCases, listPublicProducts } from "@/lib/db";
 import { ghanaDisplay } from "@/lib/contact";
 import { SEARCH_TITLE, shopSearchDescription } from "@/lib/seo";
+import { live } from "@/lib/live";
+import { isDecember } from "@/lib/season";
 import { siteUrl } from "@/lib/safe";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,6 +21,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
+  await live();
+  const festive = isDecember();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const [store, home, benefits, steps, catalog, useCases, faqs] = await Promise.all([
     catalogCached("store", getStore),
@@ -61,6 +65,7 @@ export default async function Page() {
         useCases={useCases.filter((item) => item.published)}
         faqs={faqs.filter((item) => item.published).slice(0, 6)}
         paymentsReady={paymentsReady()}
+        festive={festive}
       />
     </>
   );

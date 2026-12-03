@@ -8,6 +8,8 @@ import { displayPrice, purchaseBlockersForDisplay } from "@/lib/commerce";
 import { catalogCached, getFaqs, getProductBySlug, getStore, listPublicProducts } from "@/lib/db";
 import { paymentsReady } from "@/lib/moolre";
 import { PACK_BOTTLES, shopSearchDescription } from "@/lib/seo";
+import { live } from "@/lib/live";
+import { CHRISTMAS_LINE, isDecember } from "@/lib/season";
 import { siteUrl } from "@/lib/safe";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -25,6 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  await live();
+  const festive = isDecember();
   const nonce = (await headers()).get("x-nonce") ?? undefined;
   const { slug } = await params;
   const [product, store, relatedCatalog, allFaqs] = await Promise.all([
@@ -76,8 +80,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       </nav>
       <div className="mt-6">
         <div>
+          {festive ? <p className="mb-2 text-xs font-medium uppercase tracking-[0.22em] text-pine">Christmas 2026</p> : null}
           {product.category ? <p className="mb-2 text-xs uppercase tracking-[0.16em] text-clay">{product.category}</p> : null}
           <h1 className="font-display text-5xl leading-tight">{product.name}</h1>
+          {festive ? <p className="mt-4 max-w-xl font-display text-2xl leading-snug">{CHRISTMAS_LINE}</p> : null}
           <p className="mt-4 text-lg text-muted">{product.shortDescription}</p>
           <div className="mt-6 pb-40 lg:pb-0">
             <ProductPurchase
@@ -98,6 +104,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               baseCompare={product.compareAtPriceMinor}
               baseStock={product.stockQuantity}
               blocked={product.variants.length === 0 ? blockers[0] ?? null : blockers.find((item) => !item.startsWith("This product is out of stock")) ?? null}
+              festive={festive}
             />
           </div>
         </div>

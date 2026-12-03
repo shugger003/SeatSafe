@@ -32,6 +32,7 @@ export function ProductPurchase({
   links = [],
   singleHero,
   packHero,
+  festive = false,
 }: {
   productId: string;
   name: string;
@@ -45,6 +46,7 @@ export function ProductPurchase({
   links?: Array<{ href: string; label: string }>;
   singleHero?: string;
   packHero?: string;
+  festive?: boolean;
 }) {
   const { add } = useCart();
   useEffect(() => {
@@ -86,7 +88,7 @@ export function ProductPurchase({
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="grid content-start gap-4">
         <ProductMedia src={singleHero} alt={`${name}, one bottle`} priority tone="square" fit="contain" />
-        <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left">
+        <div className={cn("grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left", festive && "border-t-2 border-t-gold shadow-soft transition duration-200 ease-out hover:-translate-y-0.5")}>
           <p className="font-medium">One bottle</p>
           <div className="flex items-center justify-between gap-3">
             <Price minor={price} currency={currency} compare={compare} className="font-display text-3xl tracking-[-0.03em]" />
@@ -96,21 +98,21 @@ export function ProductPurchase({
             <span className="text-sm font-medium">Quantity</span>
             <QuantityStepper value={quantity} max={quantityCap} disabled={Boolean(reason)} onChange={setQuantity} />
           </div>
-          <button type="button" onClick={() => addToCart()} disabled={Boolean(reason)} className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-pine px-5 font-medium text-paper disabled:opacity-50">
+          <button type="button" onClick={() => addToCart()} disabled={Boolean(reason)} className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-pine px-5 font-medium text-paper transition-colors duration-200 hover:bg-pine-dark disabled:opacity-50">
             {reason ? "Unavailable" : "Add to cart"}
           </button>
         </div>
       </div>
       <div className="grid content-start gap-4">
         <ProductMedia src={packHero} alt={`${name}, pack of ${PACK_BOTTLES} bottles`} priority tone="square" fit="contain" />
-        <div className="grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left">
+        <div className={cn("grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left", festive && "border-t-2 border-t-gold shadow-soft transition duration-200 ease-out hover:-translate-y-0.5")}>
           <p className="font-medium">Pack of {PACK_BOTTLES}</p>
           <Price minor={packTotal} currency={currency} className="font-display text-3xl tracking-[-0.03em]" />
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm font-medium">Quantity</span>
             <QuantityStepper value={packCount} max={packCap} disabled={Boolean(packReason)} onChange={setPacks} />
           </div>
-          <button type="button" onClick={() => addToCart(packBottles)} disabled={Boolean(packReason)} className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-pine px-5 font-medium text-paper disabled:opacity-50">
+          <button type="button" onClick={() => addToCart(packBottles)} disabled={Boolean(packReason)} className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-pine px-5 font-medium text-paper transition-colors duration-200 hover:bg-pine-dark disabled:opacity-50">
             {packReason && !reason ? packReason : packLabel}
           </button>
         </div>

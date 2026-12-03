@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { AnalyticsGate } from "@/components/analytics";
 import { CartProvider } from "@/components/cart-provider";
+import { ChristmasAtmosphere, ChristmasLights } from "@/components/christmas-atmosphere";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WhatsAppBubble } from "@/components/whatsapp-bubble";
 import { catalogCached, getAnnouncement, getStore, listPublicProducts } from "@/lib/db";
 import { ghanaDisplay } from "@/lib/contact";
+import { live } from "@/lib/live";
+import { CHRISTMAS_LINE, isDecember } from "@/lib/season";
 import { safeHref } from "@/lib/safe";
 
 const YEAR = new Date().getFullYear();
@@ -22,6 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
+  await live();
+  const festive = isDecember();
   const [store, announcement, catalog] = await Promise.all([
     catalogCached("store", getStore),
     catalogCached("announcement", getAnnouncement),
@@ -35,7 +40,15 @@ export default async function StoreLayout({ children }: { children: React.ReactN
 
   return (
     <CartProvider>
-      <div className="flex min-h-dvh flex-col">
+      <div className="relative flex min-h-dvh flex-col">
+        {festive ? <ChristmasAtmosphere /> : null}
+        <div className="relative z-10 flex min-h-dvh flex-col">
+        {festive ? (
+          <div className="bg-pine px-5 py-2.5 text-center text-sm text-paper">
+            <p className="text-balance">{CHRISTMAS_LINE}</p>
+            <ChristmasLights />
+          </div>
+        ) : null}
         {announcement.enabled && announcement.message ? (
           <div className="bg-pine-dark px-4 py-2 text-center text-sm text-paper">
             {href ? (
@@ -55,6 +68,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
           phone={store.phone}
           whatsappHref={whatsapp}
           whatsappLabel={whatsappLabel}
+          festive={festive}
         />
         {store.showPreparationNotice && store.preparationNotice ? (
           <p className="bg-pine-dark px-5 py-2.5 text-center text-sm leading-6 text-paper/80">
@@ -64,9 +78,10 @@ export default async function StoreLayout({ children }: { children: React.ReactN
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer store={store} year={YEAR} />
+        <Footer store={store} year={YEAR} festive={festive} />
         {whatsapp ? <WhatsAppBubble href={whatsapp} phone={whatsappLabel} /> : null}
         <AnalyticsGate />
+        </div>
       </div>
     </CartProvider>
   );

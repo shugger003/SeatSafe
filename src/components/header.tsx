@@ -28,6 +28,7 @@ export function Header({
   phone,
   whatsappHref,
   whatsappLabel,
+  festive = false,
 }: {
   businessName: string;
   logoUrl: string;
@@ -36,6 +37,7 @@ export function Header({
   phone?: string;
   whatsappHref?: string | null;
   whatsappLabel?: string;
+  festive?: boolean;
 }) {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
@@ -83,7 +85,7 @@ export function Header({
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-pine text-paper">
+    <header className="sticky top-0 z-40 border-b border-gold/80 bg-pine text-paper">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-5 sm:px-8">
         <Link href="/" className="flex min-w-0 items-center gap-3 text-sm font-medium tracking-[0.22em] text-paper">
           {logoUrl ? (
@@ -93,6 +95,7 @@ export function Header({
             </span>
           ) : null}
           <span className="truncate">{businessName}</span>
+          {festive ? <span aria-hidden="true" className="hidden size-1.5 shrink-0 rotate-45 bg-gold sm:inline-block" /> : null}
         </Link>
         <Link
           href="/cart"

@@ -22,7 +22,7 @@ export function listedInStock(product: Product) {
 export function ProductCard({ product, logo, heading = "h2" }: { product: Product; logo?: string; heading?: "h2" | "h3" }) {
   const Title = heading;
   return (
-    <article className="group h-full">
+    <article className="group h-full transition duration-200 ease-out hover:-translate-y-0.5">
       <Link href={`/product/${product.slug}`} className="block h-full">
         <ProductMedia src={product.images[0]?.src} alt={product.images[0]?.alt || product.name} logo={logo} />
         <div className="mt-4 flex items-start justify-between gap-4">

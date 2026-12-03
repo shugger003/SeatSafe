@@ -8,6 +8,7 @@ import { purchaseBlockersForDisplay } from "@/lib/commerce";
 import { ghanaDisplay } from "@/lib/contact";
 import { formatMoney } from "@/lib/money";
 import { paymentsMode } from "@/lib/moolre";
+import { CHRISTMAS_LINE } from "@/lib/season";
 import type { Benefit, Faq, HomepageContent, Product, Step, StoreSettings, UseCase } from "@/lib/types";
 
 export function HomePage({
@@ -19,6 +20,7 @@ export function HomePage({
   useCases,
   faqs,
   paymentsReady,
+  festive = false,
 }: {
   store: StoreSettings;
   home: HomepageContent;
@@ -28,6 +30,7 @@ export function HomePage({
   useCases: UseCase[];
   faqs: Faq[];
   paymentsReady: boolean;
+  festive?: boolean;
 }) {
   const featured = products.find((product) => product.featured) ?? products[0];
   const openProduct = products.find((product) => purchaseBlockersForDisplay(product, store, paymentsReady).length === 0);
@@ -46,16 +49,21 @@ export function HomePage({
 
   return (
     <div>
-      <section className="bg-mist">
+      <section className={festive ? "christmas-hero" : "bg-mist"}>
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:px-8 lg:py-16">
         <div>
+          {festive ? (
+            <p className="text-xs font-medium uppercase tracking-[0.22em] text-pine">Christmas 2026</p>
+          ) : null}
           <h1 className="max-w-xl text-balance font-display text-5xl leading-[0.95] tracking-[-0.03em] sm:text-6xl">
             {featured?.name || home.hero.headline}
           </h1>
+          {festive ? <p className="mt-4 max-w-lg font-display text-2xl leading-snug text-ink">{CHRISTMAS_LINE}</p> : null}
           <p className="mt-5 max-w-md text-lg leading-8 text-muted">{featured?.shortDescription || home.hero.description}</p>
           {featured ? (
             <div className="mt-8">
               <ProductPurchase
+                festive={festive}
                 singleHero="/sitsafe/single-hero.jpg"
                 packHero="/sitsafe/pack-hero-v2.jpg"
                 productId={featured.id}
@@ -100,14 +108,14 @@ export function HomePage({
       {benefits.length > 0 ? (
         <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
           <SectionHeading title={home.benefitsHeading} intro={home.benefitsIntro} />
-          <ul className="mt-10 divide-y divide-line border-y border-line">
+          <ul className={festive ? "mt-10 grid gap-4 sm:grid-cols-2" : "mt-10 divide-y divide-line border-y border-line"}>
             {benefits.map((benefit) => (
-              <li key={benefit.id} className="grid gap-3 py-6 sm:grid-cols-[220px_1fr] sm:items-baseline">
+              <li key={benefit.id} className={festive ? "border border-line border-t-gold bg-surface px-5 py-6 shadow-soft transition duration-200 ease-out hover:-translate-y-0.5" : "grid gap-3 py-6 sm:grid-cols-[220px_1fr] sm:items-baseline"}>
                 <h3 className="flex items-center gap-3 font-display text-2xl">
                   <StoreIcon name={benefit.icon} />
                   {benefit.title}
                 </h3>
-                <p className="max-w-2xl text-sm leading-6 text-muted">{benefit.description}</p>
+                <p className={festive ? "mt-3 max-w-2xl text-sm leading-6 text-muted" : "max-w-2xl text-sm leading-6 text-muted"}>{benefit.description}</p>
               </li>
             ))}
           </ul>
@@ -117,12 +125,12 @@ export function HomePage({
       {steps.length > 0 ? (
         <section className="mx-auto max-w-6xl px-5 py-8 sm:px-8" id="how-it-works">
           <SectionHeading title={home.stepsHeading} intro={home.stepsIntro} />
-          <ol className="mt-12 divide-y divide-line border-y border-line">
+          <ol className={festive ? "mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" : "mt-12 divide-y divide-line border-y border-line"}>
             {steps.map((step, index) => (
-              <li key={step.id} className="grid gap-3 py-8 sm:grid-cols-[4.5rem_1fr] sm:items-baseline">
+              <li key={step.id} className={festive ? "border border-line bg-mist px-5 py-6" : "grid gap-3 py-8 sm:grid-cols-[4.5rem_1fr] sm:items-baseline"}>
                 <p className="font-display text-2xl text-pine tabular-nums">{String(index + 1).padStart(2, "0")}</p>
                 <div>
-                  <h3 className="font-display text-3xl tracking-[-0.03em]">{step.title}</h3>
+                  <h3 className={festive ? "mt-4 font-display text-2xl tracking-[-0.03em]" : "font-display text-3xl tracking-[-0.03em]"}>{step.title}</h3>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{step.body}</p>
                 </div>
               </li>
@@ -204,7 +212,7 @@ export function HomePage({
       {trust.length > 0 ? (
         <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
           <SectionHeading title={home.trustHeading} intro={home.trustIntro} />
-          <dl className="mt-8 divide-y divide-line border-y border-line">
+          <dl className={festive ? "mt-8 divide-y divide-line border border-line bg-blush/40 px-5 sm:px-8" : "mt-8 divide-y divide-line border-y border-line"}>
             {trust.map((row) => (
               <div key={row.label} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr]">
                 <dt className="text-sm font-medium">{row.label}</dt>
@@ -233,7 +241,7 @@ export function HomePage({
       ) : null}
 
       <section className="bg-pine text-paper">
-        <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:px-8">
+        <div className="mx-auto max-w-3xl border-t border-gold/70 px-5 py-16 text-center sm:px-8">
           <h2 className="font-display text-4xl leading-tight tracking-[-0.03em] text-paper sm:text-5xl">{home.finalHeading}</h2>
           {home.finalText ? <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-paper/80">{home.finalText}</p> : null}
           <div className="mt-8">

@@ -7,6 +7,7 @@ import { InstagramLogo } from "@phosphor-icons/react/dist/ssr/InstagramLogo";
 import { TiktokLogo } from "@phosphor-icons/react/dist/ssr/TiktokLogo";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import { YoutubeLogo } from "@phosphor-icons/react/dist/ssr/YoutubeLogo";
+import { ChristmasLights } from "@/components/christmas-atmosphere";
 import { ghanaDisplay } from "@/lib/contact";
 import { POLICY_LINKS } from "@/lib/defaults";
 import { PARTNERSHIP_LINKS } from "@/lib/partnerships";
@@ -69,7 +70,7 @@ function FooterAccordion({ title, children }: { title: string; children: ReactNo
   );
 }
 
-export function Footer({ store, year }: { store: StoreSettings; year: number }) {
+export function Footer({ store, year, festive = false }: { store: StoreSettings; year: number; festive?: boolean }) {
   const socials = [
     { href: safeHref(store.social.facebook), label: "Facebook", icon: FacebookLogo },
     { href: safeHref(store.social.instagram), label: "Instagram", icon: InstagramLogo },
@@ -111,6 +112,11 @@ export function Footer({ store, year }: { store: StoreSettings; year: number }) 
 
   return (
     <footer className="bg-pine text-paper">
+      {festive ? (
+        <div className="mx-auto max-w-6xl px-5 pt-4 sm:px-8">
+          <ChristmasLights count={16} />
+        </div>
+      ) : null}
       <div className="mx-auto max-w-6xl px-5 pt-7 sm:px-8 sm:pt-16">
         <div className="grid gap-5 sm:gap-12 lg:grid-cols-[1.25fr_2fr]">
           <div>

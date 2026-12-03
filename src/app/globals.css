@@ -14,6 +14,8 @@
   --color-mist: #fde8f1;
   --color-clay: #c2185b;
   --color-danger: #8c1d32;
+  --color-gold: #c6a36a;
+  --color-blush: #f7d5e4;
   --shadow-soft: 0 18px 40px -28px rgb(22 25 24 / 0.28);
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -129,6 +131,98 @@ select.field {
 @media (max-width: 63.99rem) {
   body:has(.buy-bar) .wa-fab {
     bottom: 6rem;
+  }
+}
+
+.christmas-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmas-flake {
+  position: absolute;
+  top: -6%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(194 24 91 / 0.12);
+  opacity: 0.72;
+  animation: snow-fall linear infinite;
+}
+
+.christmas-sparkle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--color-gold);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.christmas-lights {
+  display: flex;
+  max-width: 100%;
+  justify-content: space-between;
+  gap: 0.65rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmas-lights span {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: 0 0 8px rgb(198 163 106 / 0.7);
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+
+.christmas-lights span:nth-child(3n) {
+  background: #fff6f8;
+}
+
+.christmas-lights span:nth-child(3n + 1) {
+  background: #f7d5e4;
+}
+
+.christmas-hero {
+  background:
+    radial-gradient(ellipse 42rem 18rem at 8% -10%, #f7d5e4 0%, transparent 70%),
+    radial-gradient(ellipse 28rem 16rem at 96% 0%, #fff 0%, transparent 68%),
+    var(--color-mist);
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift, 8px), 108vh, 0);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.28;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-sky {
+    display: none;
+  }
+
+  .christmas-lights span,
+  .christmas-sparkle {
+    animation: none;
+    opacity: 0.7;
   }
 }
 
