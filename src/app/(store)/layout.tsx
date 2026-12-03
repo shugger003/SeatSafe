@@ -78,6 +78,10 @@ export default async function StoreLayout({ children }: { children: React.ReactN
           {children}
         </main>
         <Footer store={store} year={YEAR} festive={festive} />
+        {festive ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src="/sitsafe/santa.png" alt="Santa Claus" className="christmas-santa" />
+        ) : null}
         {whatsapp ? <WhatsAppBubble href={whatsapp} phone={whatsappLabel} /> : null}
         <AnalyticsGate />
         </div>
