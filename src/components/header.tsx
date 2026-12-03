@@ -9,6 +9,7 @@ import { ShoppingBag } from "@phosphor-icons/react/dist/ssr/ShoppingBag";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import { X } from "@phosphor-icons/react/dist/ssr/X";
 import { useCart } from "@/components/cart-provider";
+import { ChristmasLights } from "@/components/christmas-atmosphere";
 import { cn } from "@/lib/cn";
 import { PARTNERSHIP_LINKS } from "@/lib/partnerships";
 
@@ -116,6 +117,7 @@ export function Header({
           <List size={22} aria-hidden="true" />
         </button>
       </div>
+      {festive ? <ChristmasLights count={14} /> : null}
       {open ? (
         <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Menu">
           <div className="absolute inset-0 bg-ink/45" aria-hidden="true" onClick={() => setOpen(false)} />

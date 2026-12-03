@@ -88,7 +88,7 @@ export function ProductPurchase({
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="grid content-start gap-4">
         <ProductMedia src={singleHero} alt={`${name}, one bottle`} priority tone="square" fit="contain" />
-        <div className={cn("grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left", festive && "border-t-2 border-t-gold shadow-soft transition duration-200 ease-out hover:-translate-y-0.5")}>
+        <div className={cn("grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left", festive && "festive-card border-gold/50 shadow-soft transition duration-200 ease-out hover:-translate-y-1 hover:border-gold")}>
           <p className="font-medium">One bottle</p>
           <div className="flex items-center justify-between gap-3">
             <Price minor={price} currency={currency} compare={compare} className="font-display text-3xl tracking-[-0.03em]" />
@@ -105,7 +105,7 @@ export function ProductPurchase({
       </div>
       <div className="grid content-start gap-4">
         <ProductMedia src={packHero} alt={`${name}, pack of ${PACK_BOTTLES} bottles`} priority tone="square" fit="contain" />
-        <div className={cn("grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left", festive && "border-t-2 border-t-gold shadow-soft transition duration-200 ease-out hover:-translate-y-0.5")}>
+        <div className={cn("grid gap-4 rounded-2xl border border-line bg-surface p-5 text-left", festive && "festive-card border-gold/50 shadow-soft transition duration-200 ease-out hover:-translate-y-1 hover:border-gold")}>
           <p className="font-medium">Pack of {PACK_BOTTLES}</p>
           <Price minor={packTotal} currency={currency} className="font-display text-3xl tracking-[-0.03em]" />
           <div className="flex items-center justify-between gap-3">

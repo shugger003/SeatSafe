@@ -8,6 +8,7 @@ import { purchaseBlockersForDisplay } from "@/lib/commerce";
 import { ghanaDisplay } from "@/lib/contact";
 import { formatMoney } from "@/lib/money";
 import { paymentsMode } from "@/lib/moolre";
+import { HeroDecor } from "@/components/christmas-atmosphere";
 import { CHRISTMAS_LINE } from "@/lib/season";
 import type { Benefit, Faq, HomepageContent, Product, Step, StoreSettings, UseCase } from "@/lib/types";
 
@@ -49,19 +50,28 @@ export function HomePage({
 
   return (
     <div>
-      <section className={festive ? "christmas-hero" : "bg-mist"}>
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:px-8 lg:py-16">
+      <section className={festive ? "christmas-hero relative overflow-hidden" : "bg-mist"}>
+        {festive ? <HeroDecor /> : null}
+        <div className="relative mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:px-8 lg:py-16">
         <div>
           {festive ? (
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-pine">Christmas 2026</p>
+            <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-pine">
+              <span aria-hidden="true" className="inline-block size-1.5 rotate-45 bg-gold" />
+              Christmas 2026
+            </p>
           ) : null}
-          <h1 className="max-w-xl text-balance font-display text-5xl leading-[0.95] tracking-[-0.03em] sm:text-6xl">
+          {festive ? <p className="mt-3 max-w-2xl text-balance font-display text-4xl leading-[1.05] tracking-[-0.03em] text-ink sm:text-5xl">{CHRISTMAS_LINE}</p> : null}
+          <h1 className={festive ? "mt-4 max-w-xl text-balance font-display text-3xl leading-tight tracking-[-0.03em] text-pine sm:text-4xl" : "max-w-xl text-balance font-display text-5xl leading-[0.95] tracking-[-0.03em] sm:text-6xl"}>
             {featured?.name || home.hero.headline}
           </h1>
-          {festive ? <p className="mt-4 max-w-lg font-display text-2xl leading-snug text-ink">{CHRISTMAS_LINE}</p> : null}
-          <p className="mt-5 max-w-md text-lg leading-8 text-muted">{featured?.shortDescription || home.hero.description}</p>
+          <p className="mt-4 max-w-md text-lg leading-8 text-muted">{featured?.shortDescription || home.hero.description}</p>
+          {festive && featured ? (
+            <a href="#shop" className="mt-6 inline-flex min-h-12 items-center justify-center bg-pine px-6 font-medium text-paper transition-colors duration-200 hover:bg-pine-dark">
+              Shop now
+            </a>
+          ) : null}
           {featured ? (
-            <div className="mt-8">
+            <div className="mt-8" id={festive ? "shop" : undefined}>
               <ProductPurchase
                 festive={festive}
                 singleHero="/sitsafe/single-hero.jpg"
@@ -127,8 +137,9 @@ export function HomePage({
           <SectionHeading title={home.stepsHeading} intro={home.stepsIntro} />
           <ol className={festive ? "mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" : "mt-12 divide-y divide-line border-y border-line"}>
             {steps.map((step, index) => (
-              <li key={step.id} className={festive ? "border border-line bg-mist px-5 py-6" : "grid gap-3 py-8 sm:grid-cols-[4.5rem_1fr] sm:items-baseline"}>
-                <p className="font-display text-2xl text-pine tabular-nums">{String(index + 1).padStart(2, "0")}</p>
+              <li key={step.id} className={festive ? "relative border border-line bg-mist px-5 py-6" : "grid gap-3 py-8 sm:grid-cols-[4.5rem_1fr] sm:items-baseline"}>
+                {festive ? <span aria-hidden="true" className="absolute right-4 top-4 size-1.5 rotate-45 bg-gold" /> : null}
+                <p className={festive ? "inline-flex min-w-12 items-center border border-gold/80 bg-surface px-2 font-display text-2xl text-pine tabular-nums" : "font-display text-2xl text-pine tabular-nums"}>{String(index + 1).padStart(2, "0")}</p>
                 <div>
                   <h3 className={festive ? "mt-4 font-display text-2xl tracking-[-0.03em]" : "font-display text-3xl tracking-[-0.03em]"}>{step.title}</h3>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-muted">{step.body}</p>

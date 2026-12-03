@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AnalyticsGate } from "@/components/analytics";
 import { CartProvider } from "@/components/cart-provider";
-import { ChristmasAtmosphere, ChristmasLights } from "@/components/christmas-atmosphere";
+import { ChristmasAtmosphere } from "@/components/christmas-atmosphere";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { WhatsAppBubble } from "@/components/whatsapp-bubble";
@@ -46,7 +46,6 @@ export default async function StoreLayout({ children }: { children: React.ReactN
         {festive ? (
           <div className="bg-pine px-5 py-2.5 text-center text-sm text-paper">
             <p className="text-balance">{CHRISTMAS_LINE}</p>
-            <ChristmasLights />
           </div>
         ) : null}
         {announcement.enabled && announcement.message ? (

@@ -112,11 +112,7 @@ export function Footer({ store, year, festive = false }: { store: StoreSettings;
 
   return (
     <footer className="bg-pine text-paper">
-      {festive ? (
-        <div className="mx-auto max-w-6xl px-5 pt-4 sm:px-8">
-          <ChristmasLights count={16} />
-        </div>
-      ) : null}
+      {festive ? <ChristmasLights count={16} /> : null}
       <div className="mx-auto max-w-6xl px-5 pt-7 sm:px-8 sm:pt-16">
         <div className="grid gap-5 sm:gap-12 lg:grid-cols-[1.25fr_2fr]">
           <div>
